@@ -27,6 +27,6 @@ he always either does 3 of these things to achieve that 407 game figure, from mo
 
 The only game I saw any effort at all being done was his "opticraft" version of minecraft. <br>it had some significant style changes, and ran on windows 7 which was interesting, <br>before I realized it was just repackaged minecraft education edition.
 
-This game version only gave me an improvement of 20 fps on my ATI HD 5670 against my minecraft bedrock copy,<br> which wouldn't be hard to believe is a rounding or measuring error of mine. <br>It would probably be much more noticeable on a slower computer, which in that case it would be worth using.
+This game version only gave me an improvement of 20 fps (180 -> 200) on my ATI HD 5670 against my minecraft bedrock copy,<br> which wouldn't be hard to believe is a rounding or measuring error of mine. <br>It would probably be much more noticeable on a slower computer, which in that case it would be worth using.
 
 Currently, I cannot test on a worse computer than mine, to see if it actually IS worth it,<br> so I'm limited by this data I can gather.

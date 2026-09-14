@@ -1,44 +1,43 @@
-import { category } from "./data.js";
-const intro = await (await fetch("/md/intro.md")).text();
+import { category as cat } from "./data.js";
 
-const md = new MiniGFM ({unsafe:true});
-
-let content = document.getElementById("content");
-let categories = document.getElementById("categories");
-
-function loadCategory(cat) {
-    content.innerHTML = "";
+function loadCategory(cat, container, data) {
+    container.innerHTML = "";
     const box = document.createElement("div");
     box.className = "items-box";
-    content.style.display = "flex";
+    container.style.display = "flex";
 
-    Object.entries(category[cat]).forEach(([name, { url, desc }]) => {
+    Object.entries(data[cat]).forEach(([name, { url, desc }]) => {
         const item = document.createElement("div");
         item.className = "item";
         item.innerHTML = `<a class="main_label" href="${url}"><span>${name}</span></a>${desc ? `<span class="desc">${desc}</span>` : ""} `;
         box.append(item);
     });
 
-    content.append(box);
+    container.append(box);
 }
 
-function mainPage() {
-    content.style.display = "";
-    content.innerHTML = "";
-    const html = md.parse(intro);
-    content.innerHTML = html;
-    const init_main = document.createElement("script");
-    init_main.innerText = "init();";
-    content.prepend(init_main);
-}
+const intro = document.getElementById("introHTML").innerHTML;
+const content = document.getElementById("content");
+const categories = document.getElementById("categories");
+const restorebtn = document.getElementById("restore-btn");
 
+const mainPage = () => { content.style.display = ""; loadhtml(intro, content) }
+function spaceSelect(e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        this.click();
+    }
+}
 mainPage();
 
-document.getElementById("restore-btn").addEventListener("click", () => {mainPage();});
+restorebtn.addEventListener("click", mainPage);
+restorebtn.addEventListener("keydown", spaceSelect);
 
-for (let key in category) {
+for (let key in cat) {
     let el = document.createElement("span");
     el.textContent = key;
-    el.addEventListener("click", () => loadCategory(key));
+    el.tabIndex = 0;
+    el.addEventListener("click", () => loadCategory(key, content, cat));
+    el.addEventListener("keydown", spaceSelect);
     categories.append(el);
 }

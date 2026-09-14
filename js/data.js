@@ -36,7 +36,7 @@ let linux = {
     "MX Linux": { url: "https://mxlinux.org/", desc: "Slightly heavier than Alpine, but actually usable." }
 };
 let software = {
-    "Talon": { url: "https://debloat.win", desc: "Debloat your Windows 11 install in 2 clicks" },
+    "Talon": { url: "https://raventechnologiesgroup.com/talon", desc: "Debloat your Windows 11 install in 2 clicks" },
     "Everything": { url: "https://www.voidtools.com/", desc: "Better Windows search" },
     "7-Zip": { url: "https://7-zip.org/", desc: "The better file archiver" },
     "Ventoy": { url: "https://ventoy.net", desc: "Multi-ISO USB booting" },
@@ -57,18 +57,17 @@ let webtools = {
     "FMHY": { url: "https://fmhy.net/", desc: "Massive repository of free media, utilities, everything you need bro. Heck yeah!" },
 };
 let posts = {
+    "life update": {url: "/article.html?f=weak", desc: "8th of september 2026"},
     "tech rant": {url: "/article.html?f=tech", desc: "3rd of february 2025"},
-}
-let guides = {
     "quick no fuzz arch bios grub mbr setup": {url: "/article.html?f=arch", desc: "3rd of february 2025"},
 }
+
 export let category = {
-    "software": software,
+    "ware": software,
     "web": webtools,
     "games": games,
     "iOS": ios,
-    "linux": linux,
+    "nix": linux,
     "posts": posts,
-    "guides": guides,
     "xtra": info,
 };

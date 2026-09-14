@@ -20,11 +20,13 @@
 body {
     background-color: #000;
     font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
     image-rendering: pixelated;
-    background-image: url("img/cats.png");
+    background-image: url("img/fct.png");
     cursor: url("img/arrow.cur"), default;
     font-family: pxl;
     height: 100vh;
+    text-rendering: geometricPrecision;
 }
 
 .navbar {
@@ -36,7 +38,7 @@ body {
     z-index: 32;
     width: 100%;
     background-color: var(--c1);
-    border: 1px var(--text) solid;
+    height: 28px;
 }
 .navbar > * {
     padding: 5px;
@@ -47,12 +49,17 @@ body {
     gap: 0.5vw;
 }
 
-#content {
+.content {
     background-color: var(--c1);
     padding: 5px;
     border: 1px var(--text) solid;
+    max-width: 50vw;
 }
-
+@media (orientation: portrait) {
+    .content {
+        max-width: 100vw;
+    }
+}
 #categories>span {
     cursor: pointer;
 }
@@ -95,4 +102,17 @@ body {
     display: flex;
     flex-direction: column;
     border: var(--text) solid 1px;
+}
+
+li {
+    list-style: none;
+}
+
+#aboutNavbar {
+    display:flex;
+    justify-content: space-around;
+}
+
+hidden {
+    display: none;
 }
